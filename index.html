@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaBetta Fish Haven</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>AquaBetta Fish Haven</h1>
+        <p>Discover the Beauty Beneath the Water</p>
+    </header>
+
+    <main>
+        <section>
+            <h2 id="welcomeMessage">Welcome to AquaBetta Fish Haven!</h2>
+            <p>
+                Discover beautiful Betta fish, Koi Betta fish, and other
+                ornamental fish in our products.
+            </p>
+            <p>
+                Explore the amazing colors, unique patterns, and
+                beauty of ornamental fish.
+            </p>
+       
+           
+        </section>
+
+        <section>
+            <h1 style="text-align: center;">Main Menu</h1>
+            <p>
+                Explore our wide selection of ornamental fish.
+                From colorful Betta fish, we offer different varieties with unique colors,
+                patterns, and characteristics. Browse our collection and discover which fish suits
+                your preferences.
+            </p>
+
+            <nav class="navbar">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About our Shop</a></li>
+                    <li><a href="betta.html">Betta Fish (PHP 100-499)</a></li>
+                    <li><a href="moreBetta.html">Betta Fish (PHP 500-1500)</a></li>
+                    <li><a href="hto.html">How To Order?</a></li>
+                    <li><a href="FAQ.html">Frequently Asked Questions</a></li>
+                    <li><a href="contact.html">Contact Details</a></li>
+                </ul>
+            </nav>
+<br>
+             <button onclick="logout()" class="logout-btn">Logout</button>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 AquaBetta Fish Haven. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        const username = localStorage.getItem("username");
+
+        if (!username) {
+            window.location.href = "register.html";
+        } else {
+            document.getElementById("welcomeMessage").textContent =
+                "Welcome to AquaBetta Fish Haven, " + username + "!";
+        }
+
+        function logout() {
+            localStorage.removeItem("username");
+            window.location.href = "register.html";
+        }
+    </script>
+
+</body>
+</html>

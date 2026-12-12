@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | AquaBetta Fish Haven</title>
+
+    <style>
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(25px) scale(0.97);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes waterFlow {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @keyframes bioGlow {
+            0%, 100% {
+                box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6), 0 0 18px rgba(0, 168, 232, 0.25);
+            }
+            50% {
+                box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6), 0 0 35px rgba(113, 203, 239, 0.55);
+            }
+        }
+
+        @keyframes shimmerSweep {
+            0% {
+                left: -100%;
+            }
+            40%, 100% {
+                left: 150%;
+            }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: url("coral.gif") no-repeat center center fixed;
+            background-size: cover;
+            box-shadow: inset 0 0 130px rgba(0, 12, 24, 0.9);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .register-container {
+            position: relative;
+            overflow: hidden;
+            background: rgba(0, 35, 55, 0.78);
+            backdrop-filter: blur(1.5px);
+            width: 100%;
+            max-width: 430px;
+            padding: 40px 35px;
+            border-radius: 22px;
+            border: 1px solid rgba(113, 203, 239, 0.35);
+            text-align: center;
+            animation: fadeIn 0.9s ease-out, bioGlow 5s ease-in-out infinite;
+            transition: border-color 0.3s ease;
+        }
+
+        .register-container:hover {
+            border-color: rgba(113, 203, 239, 0.75);
+        }
+
+        /* Subtle sunlight ray across the top of the card */
+        .register-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 55%;
+            height: 100%;
+            background: linear-gradient(
+                120deg,
+                transparent,
+                rgba(255, 255, 255, 0.12),
+                transparent
+            );
+            transform: skewX(-25deg);
+            animation: shimmerSweep 7s infinite;
+            pointer-events: none;
+        }
+
+        h1 {
+            color: #ffffff;
+            font-size: 30px;
+            margin-top: 0;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            text-shadow: 0 0 12px rgba(113, 203, 239, 0.5), 0 3px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        p {
+            color: #caf0f8;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
+
+
+        input {
+            width: 100%;
+            padding: 14px 18px;
+            margin: 8px 0;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1.5px solid rgba(113, 203, 239, 0.4);
+            border-radius: 12px;
+            color: #ffffff;
+            font-size: 16px;
+            font-family: inherit;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        input::placeholder {
+            color: rgba(224, 244, 252, 0.65);
+        }
+
+        input:focus {
+            background: rgba(255, 255, 255, 0.16);
+            border-color: #48cae4;
+            box-shadow: 0 0 18px rgba(72, 202, 228, 0.45);
+            transform: translateY(-2px);
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 18px;
+            border: 2px solid rgba(255, 255, 255, 0.45);
+            border-radius: 50px;
+            background: linear-gradient(270deg, #0077b6, #00b4d8, #48cae4);
+            background-size: 200% 200%;
+            animation: waterFlow 6s ease infinite;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: bold;
+            font-family: inherit;
+            letter-spacing: 0.8px;
+            cursor: pointer;
+            box-shadow: 0 8px 22px rgba(0, 180, 216, 0.45);
+            transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        button:hover {
+            transform: translateY(-3px) scale(1.03);
+            border-color: #ffffff;
+            box-shadow: 0 12px 28px rgba(72, 202, 228, 0.75), 0 0 15px rgba(255, 255, 255, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0) scale(0.99);
+        }
+
+        .error {
+            color: #ff8fa3;
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: 14px;
+            margin-bottom: 0;
+            min-height: 20px;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+        }
+
+        .error.shake {
+            animation: shake 0.35s ease;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="register-container">
+
+        <h1>AquaBetta Fish Haven</h1>
+
+        <p>Create your account to explore our beautiful fish products!</p>
+
+        <form id="registerForm">
+
+            <input
+                type="text"
+                id="username"
+                placeholder="Enter your full name"
+                required
+                minlength="2"
+                autocomplete="off"
+            >
+
+            <button type="submit">Register & Continue</button>
+
+            <p class="error" id="errorMessage"></p>
+
+        </form>
+
+    </div>
+
+    <script>
+        const form = document.getElementById("registerForm");
+        const errorEl = document.getElementById("errorMessage");
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const username = document.getElementById("username").value.trim();
+
+            if (username.length < 2) {
+                errorEl.textContent = "Please enter at least 2 characters for your name.";
+                errorEl.classList.remove("shake");
+                void errorEl.offsetWidth; // Restarts shake animation
+                errorEl.classList.add("shake");
+                return;
+            }
+
+            // Save user's name
+            localStorage.setItem("username", username);
+
+            // Proceed to homepage
+            window.location.href = "index.html";
+        });
+    </script>
+
+</body>
+</html>
